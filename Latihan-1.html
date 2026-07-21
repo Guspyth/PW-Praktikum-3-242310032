@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form onsubmit="TampilkanData(event)">
+        <label for="nim">NIM: </label><br>
+        <input type="text" id="nim" name="nim" required><br><br>
+
+        <label for="nama">Nama: </label><br>
+        <input type="text" id="nama" name="nama" required><br><br>
+
+        <label for="jenis_kelamin">Jenis Kelamin: </label><br>
+        <input type="radio" name="jenis_kelamin" value="Laki-Laki" required>Laki-Laki <br>
+        <input type="radio" name="jenis_kelamin" value="Perempuan" required>Perempuan <br>
+        <br>
+        <label for="agama">Agama: </label> <br>
+        <select name="agama" id="agama" required>
+            <option value="">-- Pilih Agama--</option>
+            <option value="Islam">Islam</option>
+            <option value="Kristen">Kristen</option>
+            <option value="Katolik">Katolik</option>
+            <option value="Hindu">Hindu</option>
+            <option value="Buddha">Buddha</option>
+            <option value="Kong Hu Chu">Kong Hu Chu</option>            
+        </select> <br> <br>
+
+        <label for="status">Status: </label><br>
+        <input type="radio" name="status" value="Belum Menikah" required>Belum Menikah <br>
+        <input type="radio" name="status" value="Menikah" required>Menikah <br> <br>
+
+        <label for="jurusan">Jurusan: </label> <br>
+        <select name="jurusan" id="jurusan" required>
+            <option value="">--Pilih Jurusan--</option>
+            <option value="Teknologi Informasi">Teknologi Informasi</option>
+            <option value="Sistem Informasi">Sistem Informasi</option>
+            <option value="Pariwisata">Pariwisata</option>
+        </select> <br> <br>
+        
+        <label for="komentar">Komentar: </label><br>
+        <textarea name="komentar" id="komentar" rows="4" cols="50" required></textarea><br><br>
+
+        <button type="submit">Kirim</button>
+    </form>
+
+    <hr>
+    <h1>Output Data: </h1>
+    <p><b>NIM : </b><span id="out_nim"></span></p>
+    <p><b>Nama : </b><span id="out_nama"></span></p>
+    <p><b>Jenis Kelamin : </b><span id="out_jenisKelamin"></span></p>
+    <p><b>Agama : </b><span id="out_agama"></span></p>
+    <p><b>Status : </b><span id="out_status"></span></p>
+    <p><b>Jurusan : </b><span id="out_jurusan"></span></p>
+    <p><b>Komentar : </b><span id="out_komentar"></span></p>
+
+    <script>
+    function TampilkanData(event) {
+        event.preventDefault();
+
+        var nim = document.getElementById("nim").value;
+        var nama = document.getElementById("nama").value;
+        var jenisKelamin = document.querySelector('input[name="jenis_kelamin"]:checked').value;
+        var status = document.querySelector('input[name="status"]:checked').value;
+        var agama = document.getElementById("agama").value;
+        var jurusan = document.getElementById("jurusan").value;
+        var komentar = document.getElementById("komentar").value;
+
+        document.getElementById("out_nim").innerText = nim;
+        document.getElementById("out_nama").innerText = nama;
+        document.getElementById("out_jenisKelamin").innerText = jenisKelamin;
+        document.getElementById("out_agama").innerText = agama;
+        document.getElementById("out_status").innerText = status;
+        document.getElementById("out_jurusan").innerText = jurusan;
+        document.getElementById("out_komentar").innerText = komentar;
+    }
+    </script>
+</body>
+</html>

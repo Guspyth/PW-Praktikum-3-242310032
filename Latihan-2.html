@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Latihan-2</title>
+</head>
+<body>
+
+<h2>Daftar Harga Tiket</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <td></td>
+        <td><b>Eksekutif</b></td>
+        <td><b>Bisnis</b></td>
+        <td><b>Ekonomi</b></td>
+    </tr>
+    <tr>
+        <td><b>Jakarta</b></td>
+        <td>70000</td>
+        <td>40000</td>
+        <td>10000</td>
+    </tr>
+    <tr>
+        <td><b>Solo</b></td>
+        <td>80000</td>
+        <td>50000</td>
+        <td>20000</td>
+    </tr>
+    <tr>
+        <td><b>Surabaya</b></td>
+        <td>90000</td>
+        <td>60000</td>
+        <td>30000</td>
+    </tr>
+</table>
+
+<br>
+
+<h2>Form Pemesanan</h2>
+
+<form onsubmit="TampilkanData(event)">
+
+    <label>Nama Pemesan:</label><br>
+    <input type="text" id="nama" required><br><br>
+
+    <label>Tujuan:</label><br>
+    <select id="tujuan" required>
+        <option value="">--Pilih--</option>
+        <option value="jakarta">Jakarta</option>
+        <option value="solo">Solo</option>
+        <option value="surabaya">Surabaya</option>
+    </select><br><br>
+
+    <label>Kelas:</label><br>
+    <select id="kelas" required>
+        <option value="">--Pilih--</option>
+        <option value="eksekutif">Eksekutif</option>
+        <option value="bisnis">Bisnis</option>
+        <option value="ekonomi">Ekonomi</option>
+    </select><br><br>
+
+    <label>Jumlah Tiket:</label><br>
+    <input type="number" id="jumlah" required><br><br>
+
+    <label>Status:</label><br>
+    <input type="radio" name="status" value="Member" required> Member<br>
+    <input type="radio" name="status" value="Non Member" required> Non Member<br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<h2>Output</h2>
+<p>Harga Tiket: <span id="out_tiket"></span></p>
+<p>Subtotal: <span id="out_subtotal"></span></p>
+<p>Diskon: <span id="out_diskon"></span></p>
+<p>Total Bayar: <span id="out_total"></span></p>
+
+<script>
+function TampilkanData(event) {
+    event.preventDefault();
+
+    let tujuan = document.getElementById("tujuan").value;
+    let kelas = document.getElementById("kelas").value;
+    let jumlah = parseInt(document.getElementById("jumlah").value);
+    let status = document.querySelector('input[name="status"]:checked').value;
+
+    let harga = 0;
+
+    if (tujuan === "jakarta") {
+        if (kelas === "eksekutif") harga = 70000;
+        else if (kelas === "bisnis") harga = 40000;
+        else if (kelas === "ekonomi") harga = 10000;
+    } 
+    else if (tujuan === "solo") {
+        if (kelas === "eksekutif") harga = 80000;
+        else if (kelas === "bisnis") harga = 50000;
+        else if (kelas === "ekonomi") harga = 20000;
+    } 
+    else if (tujuan === "surabaya") {
+        if (kelas === "eksekutif") harga = 90000;
+        else if (kelas === "bisnis") harga = 60000;
+        else if (kelas === "ekonomi") harga = 30000;
+    }
+
+    let subtotal = harga * jumlah;
+
+    let diskon = 0;
+    if (status === "Member") {
+        diskon = subtotal * 0.1;
+    }
+
+    let total = subtotal - diskon;
+
+    document.getElementById("out_tiket").innerText = "Rp " + harga;
+    document.getElementById("out_subtotal").innerText = "Rp " + subtotal;
+    document.getElementById("out_diskon").innerText = "Rp " + diskon;
+    document.getElementById("out_total").innerText = "Rp " + total;
+}
+</script>
+
+</body>
+</html>
